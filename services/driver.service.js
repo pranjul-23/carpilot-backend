@@ -19,9 +19,9 @@ async function createDriver({
   );
 
   if (
-    existingDriver.email === email ||
-    existingDriver.phone === phone ||
-    existingDriver.licenseNumber === licenseNumber
+    (email && existingDriver?.email === email) ||
+    (phone && existingDriver?.phone === phone) ||
+    (licenseNumber && existingDriver?.licenseNumber === licenseNumber)
   ) {
     throw new ApiError("Email or phone or license already exists.", 409);
   }
@@ -50,7 +50,31 @@ async function getDriverById(id) {
   return driver;
 }
 
+async function updateAvailablity(id, isAvailable) {
+  const driver = await driverRepository.updateDriverAvailability(
+    id,
+    isAvailable,
+  );
+  if (!driver) {
+    throw new ApiError("Driver not found", 404);
+  }
+
+  return driver;
+}
+
+async function listAvailableDrivers({ city, state, page, limit }) {
+  const offset = (page - 1) * limit;
+  return await driverRepository.findAvailableDrivers({
+    city,
+    state,
+    limit,
+    offset,
+  });
+}
+
 module.exports = {
   createDriver,
   getDriverById,
+  updateAvailablity,
+  listAvailableDrivers,
 };

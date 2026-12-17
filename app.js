@@ -4,7 +4,9 @@ const cors = require("cors");
 const db = require("./config/db");
 const cookieParser = require("cookie-parser");
 const authRouter = require("./routes/auth.routes");
-const errorHandler = require("./middlewares/error.middleware");
+const { errorHandler } = require("./middlewares/error.middleware");
+const { notFoundHandler } = require("./middlewares/notFound.middleware");
+const driverRouter = require("./routes/driver.routes");
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -43,6 +45,9 @@ app.get("/health", async (_req, res) => {
 });
 
 app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/drivers", driverRouter);
+
+app.use(notFoundHandler);
 app.use(errorHandler);
 
 app.listen(PORT, () => console.log(`Server started at port: ${PORT}`));

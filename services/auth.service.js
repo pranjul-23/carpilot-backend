@@ -91,7 +91,7 @@ async function loginDriver({ phone, password }) {
 
   const { password_hash, ...safeDriver } = driver;
   const token = generateAccessToken({ id: driver.id, role: "DRIVER" });
-  return { driver: safeCustomer, token };
+  return { driver: safeDriver, token };
 }
 
 async function getCurrentUser({ id, role }) {

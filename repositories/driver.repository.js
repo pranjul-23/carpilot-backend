@@ -60,9 +60,43 @@ async function findDriverById(id) {
   return result.rows[0] || null;
 }
 
+async function updateDriverAvailability(id, isAvailable) {
+  const sql = `
+  UPDATE drivers SET is_available = $1 WHERE id = $2
+  RETURNING ${SAFE_DRIVER_COLUMNS}
+  `;
+  const result = await query(sql, [isAvailable, id]);
+  return result.rows[0] || null;
+}
+
+async function findAvailableDrivers({ city, state, limit, offset }) {
+  const conditions = ["is_available = TRUE"];
+  const params = [];
+  if (city) {
+    params.push(city);
+    conditions.push(`LOWER(city) = LOWER($${params.length})`);
+  }
+  if (state) {
+    params.push(state);
+    conditions.push(`LOWER(state) = LOWER($${params.length})`);
+  }
+  params.push(limit, offset);
+  const limitPlaceholder = `$${params.length - 1}`;
+  const offsetPlaceholder = `$${params.length}`;
+
+  const sql = `
+  SELECT ${SAFE_DRIVER_COLUMNS} FROM drivers WHERE ${conditions.join(" AND ")} ORDER BY created_at DESC LIMIT ${limitPlaceholder} OFFSET ${offsetPlaceholder}
+  `;
+
+  const result = await query(sql, [city || null, state || null, limit, offset]);
+  return result.rows[0];
+}
+
 module.exports = {
   findDriverByUniqueFields,
   createDriver,
   findDriverByPhone,
   findDriverById,
+  updateDriverAvailability,
+  findAvailableDrivers,
 };

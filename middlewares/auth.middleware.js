@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const { ApiError } = require("../utils/ApiError");
 
-function authenticate(req, res, next) {
+function authenticate(req, _res, next) {
   const bearerToken =
     req.headers?.authorization &&
     req.headers?.authorization?.startsWith("Bearer ")

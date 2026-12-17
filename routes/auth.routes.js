@@ -6,8 +6,15 @@ const {
 } = require("../schema/customer.schema");
 
 const {
+  registerDriverSchema,
+  loginDriverSchema,
+} = require("../schema/driver.schema");
+
+const {
   registerCustomer,
   loginCustomer,
+  registDriver,
+  loginDriver,
   getMe,
   logout,
 } = require("../controllers/auth.controller");
@@ -22,6 +29,9 @@ router.post(
 );
 
 router.post("/customer/login", validate(loginCustomerSchema), loginCustomer);
+router.post("/driver/register", validate(registerDriverSchema), registDriver);
+router.post("/driver/login", validate(loginDriverSchema), loginDriver);
+
 router.get("/me", authenticate, getMe);
 router.post("/logout", authenticate, logout);
 

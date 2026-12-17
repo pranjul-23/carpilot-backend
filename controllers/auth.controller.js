@@ -44,6 +44,63 @@ async function loginCustomer(req, res) {
   });
 }
 
+async function registDriver(req, res) {
+  const {
+    fullName,
+    email,
+    phone,
+    password,
+    state,
+    city,
+    licenseNumber,
+    licenseDocUrl,
+    hourlyRate,
+  } = req.body;
+
+  const { driver, token } = await authService.registerDriver({
+    fullName,
+    email,
+    phone,
+    password,
+    state,
+    city,
+    licenseNumber,
+    licenseDocUrl,
+    hourlyRate,
+  });
+
+  res.cookie("access_token", token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+
+  return res.status(201).json({
+    success: true,
+    message: "Driver is registered successfully.",
+    data: driver,
+  });
+}
+
+async function loginDriver(req, res) {
+  const { phone, password } = req.body;
+  const { driver, token } = await authService.loginDriver({ phone, password });
+
+  res.cookie("access_token", token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+
+  return res.status(201).json({
+    success: true,
+    message: "Driver logged in successfully.",
+    data: driver,
+  });
+}
+
 async function getMe(req, res) {
   const user = await authService.getCurrentUser(req.user);
   return res.status(200).json({
@@ -52,7 +109,7 @@ async function getMe(req, res) {
   });
 }
 
-function logout(req, res) {
+function logout(_req, res) {
   res.clearCookie("access_token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -67,6 +124,8 @@ function logout(req, res) {
 module.exports = {
   registerCustomer,
   loginCustomer,
+  registDriver,
+  loginDriver,
   getMe,
   logout,
 };
