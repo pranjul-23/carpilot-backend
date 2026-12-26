@@ -8,7 +8,7 @@ function authenticate(req, _res, next) {
       ? req.headers?.authorization?.split(" ")[1]
       : "";
   const token = req.cookies?.access_token || bearerToken;
-
+  
   if (!token) {
     throw new ApiError("Authentication required.", 401);
   }

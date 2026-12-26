@@ -7,6 +7,7 @@ const authRouter = require("./routes/auth.routes");
 const { errorHandler } = require("./middlewares/error.middleware");
 const { notFoundHandler } = require("./middlewares/notFound.middleware");
 const driverRouter = require("./routes/driver.routes");
+const uploadRoutes = require("./routes/upload.routes");
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -46,6 +47,7 @@ app.get("/health", async (_req, res) => {
 
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/drivers", driverRouter);
+app.use("/api/v1/uploads", uploadRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

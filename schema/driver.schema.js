@@ -1,5 +1,8 @@
 const { z } = require("zod");
 
+const OBJECT_KEY_REGEX =
+  /^(licenses?|documents)\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|pdf)$/i;
+
 const registerDriverSchema = z.object({
   fullName: z
     .string()
@@ -25,7 +28,11 @@ const registerDriverSchema = z.object({
     .toUpperCase()
     .min(5, "License number must be at least 5 characters.")
     .max(50, "License can not exceed 50 characters."),
-  licenseDocUrl: z.url("Invalid license document URL.").trim(),
+  licenseDocUrl: z
+    .string()
+    .trim()
+    .min(1, "Please upload your driving license document.")
+    .regex(OBJECT_KEY_REGEX, "Invalid driving license document reference."),
   state: z
     .string()
     .trim()
