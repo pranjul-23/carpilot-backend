@@ -17,6 +17,6 @@ router.patch(
   updateAvailability,
 );
 
-router.get("/", authenticate, authorizeRoles("DRIVER"), listAvailableDrivers);
+router.get("/", authenticate, authorizeRoles("CUSTOMER"), listAvailableDrivers);
 
 module.exports = router;

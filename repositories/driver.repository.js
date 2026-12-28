@@ -69,7 +69,7 @@ async function updateDriverAvailability(id, isAvailable) {
   return result.rows[0] || null;
 }
 
-async function findAvailableDrivers({ city, state, limit, offset }) {
+async function findAvailableDrivers({ city, state, limit = 10, offset = 0 }) {
   const conditions = ["is_available = TRUE"];
   const params = [];
   if (city) {
@@ -88,8 +88,8 @@ async function findAvailableDrivers({ city, state, limit, offset }) {
   SELECT ${SAFE_DRIVER_COLUMNS} FROM drivers WHERE ${conditions.join(" AND ")} ORDER BY created_at DESC LIMIT ${limitPlaceholder} OFFSET ${offsetPlaceholder}
   `;
 
-  const result = await query(sql, [city || null, state || null, limit, offset]);
-  return result.rows[0];
+  const result = await query(sql, params);
+  return result.rows;
 }
 
 module.exports = {

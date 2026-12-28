@@ -62,7 +62,7 @@ async function updateAvailablity(id, isAvailable) {
   return driver;
 }
 
-async function listAvailableDrivers({ city, state, page, limit }) {
+async function listAvailableDrivers({ city, state, page = 1, limit = 10 }) {
   const offset = (page - 1) * limit;
   return await driverRepository.findAvailableDrivers({
     city,

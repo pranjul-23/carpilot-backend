@@ -96,10 +96,12 @@ async function loginDriver({ phone, password }) {
 
 async function getCurrentUser({ id, role }) {
   if (role === "CUSTOMER") {
-    return await customerService.getCustomerById(id);
+    const user = await customerService.getCustomerById(id);
+    return { ...user, role: "CUSTOMER" };
   }
   if (role === "DRIVER") {
-    return await driverService.getDriverById(id);
+    const user = await driverService.getDriverById(id);
+    return { ...user, role: "DRIVER" };
   }
 }
 
